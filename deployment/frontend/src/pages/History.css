@@ -1,0 +1,49 @@
+.hist__bar { display: flex; gap: 14px; align-items: center; margin-bottom: 22px; flex-wrap: wrap; }
+.hist__search {
+  flex: 1; min-width: 220px; padding: 9px 14px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r2); color: var(--t1); font-size: .88rem;
+  font-family: inherit; outline: none; transition: .2s;
+}
+.hist__search:focus { border-color: var(--accent); }
+.hist__total {
+  background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.25);
+  color: var(--accentl); font-size: .8rem; font-weight: 600;
+  padding: 7px 14px; border-radius: var(--r1); white-space: nowrap;
+}
+.hist__spin-wrap { display: flex; justify-content: center; padding: 80px; }
+.cam-spin {
+  width: 38px; height: 38px;
+  border: 3px solid rgba(99,102,241,.3); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.hist__tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r3); }
+.hist__tbl { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.hist__tbl thead th {
+  background: var(--bg2); padding: 13px 15px;
+  text-align: left; font-size: .76rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .7px; color: var(--t3);
+  border-bottom: 1px solid var(--border);
+}
+.hist__tbl tbody tr { border-bottom: 1px solid var(--border); transition: .15s; }
+.hist__tbl tbody tr:last-child { border-bottom: none; }
+.hist__tbl tbody tr:hover { background: var(--cardh); }
+.hist__tbl td { padding: 11px 15px; vertical-align: middle; }
+.td-muted { color: var(--t3); font-size: .78rem; }
+.td-name  { font-weight: 500; }
+.td-mono  { font-family: 'JetBrains Mono',monospace; color: var(--t2); }
+.td-ts    { font-size: .78rem; color: var(--t3); }
+.class-chip {
+  background: rgba(99,102,241,.15); color: var(--accentl);
+  padding: 3px 7px; border-radius: 4px;
+  font-size: .78rem; font-weight: 600;
+  font-family: 'JetBrains Mono',monospace;
+}
+.cbadge { padding: 3px 9px; border-radius: 20px; font-size: .76rem; font-weight: 700; font-family: 'JetBrains Mono',monospace; }
+.badge-ok   { background: rgba(34,197,94,.15);  color: #4ade80; }
+.badge-warn { background: rgba(245,158,11,.15); color: #fbbf24; }
+.badge-err  { background: rgba(239,68,68,.15);  color: #f87171; }
+.hist__empty { text-align: center; padding: 40px; color: var(--t3); }
+.hist__pg { display: flex; gap: 14px; align-items: center; justify-content: center; margin-top: 20px; }
+.hist__pginfo { font-size: .83rem; color: var(--t2); }

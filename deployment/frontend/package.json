@@ -1,0 +1,31 @@
+{
+  "name": "traffic-sign-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "react-router-dom": "^6.22.0",
+    "axios": "^1.6.7",
+    "react-dropzone": "^14.2.3",
+    "react-webcam": "^7.2.0",
+    "recharts": "^2.12.0",
+    "react-hot-toast": "^2.4.1",
+    "lucide-react": "^0.542.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  },
+  "proxy": "http://localhost:8081",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead"
+    ],
+    "development": [
+      "last 1 chrome version"
+    ]
+  }
+}

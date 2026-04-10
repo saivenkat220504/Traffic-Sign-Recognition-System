@@ -1,0 +1,45 @@
+project:
+  name: "Traffic Sign Recognition"
+  version: "1.0.0"
+  seed: 42
+
+data:
+  root_dir: "./data/raw"
+  train_csv: "./data/raw/Train.csv"
+  val_csv: "./data/raw/Train.csv"
+  test_csv: "./data/raw/Test.csv"
+  num_classes: 43
+  img_size: 48
+
+model:
+  architecture: "ResNetCBAM"
+  dropout: 0.3
+  use_cbam: true
+  pretrained: false
+
+training:
+  epochs: 100
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  label_smoothing: 0.1
+  use_amp: true
+  device: "cuda"
+  patience: 15
+  save_dir: "./checkpoints"
+  num_workers: 4
+  use_weighted_sampling: true
+
+evaluation:
+  batch_size: 256
+  generate_gradcam: true
+  save_visualizations: true
+  output_dir: "./outputs/visualizations"
+
+inference:
+  confidence_threshold: 0.7
+  temporal_window: 5
+  batch_size: 16
+  camera_id: 0

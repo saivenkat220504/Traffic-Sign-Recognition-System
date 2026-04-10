@@ -1,0 +1,47 @@
+services:
+  model-server:
+    build: ./deployment/model_server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./outputs/onnx:/app/models
+    environment:
+      - MODEL_PATH=/app/models/model.onnx
+      - WORKERS=4
+    restart: unless-stopped
+
+  java-service:
+    build: ./deployment/java_service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - model-server
+    environment:
+      - MODEL_SERVICE_URL=http://model-server:8080
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus_config.yml:/etc/prometheus/prometheus.yml
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./deployment/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3000"
+    depends_on:
+      - java-service
+    environment:
+      - REACT_APP_API_URL=http://java-service:8081
+      - REACT_APP_API_KEY=dev-key-123
