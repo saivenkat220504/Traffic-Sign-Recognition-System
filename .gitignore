@@ -19,3 +19,5 @@ Meta/
 wandb/
 target/
 GTSRB/
+deployment/frontend/build/
+predictions_history.json

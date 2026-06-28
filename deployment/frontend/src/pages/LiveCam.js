@@ -1,5 +1,14 @@
 import React, { useRef, useState, useCallback, useEffect } from 'react';
 import ReactWebcam from 'react-webcam';
+import { 
+  Camera, 
+  Video, 
+  VideoOff, 
+  Clock, 
+  Image as ImageIcon,
+  Activity, 
+  AlertCircle
+} from 'lucide-react';
 import { predictBase64 } from '../services/api';
 import ResultCard from '../components/ResultCard';
 import toast from 'react-hot-toast';
@@ -23,22 +32,32 @@ export default function LiveCam() {
     try {
       const d = await predictBase64(b64);
       setResult(d);
-    } catch { toast.error('Prediction failed'); }
-    finally { setLoading(false); }
+    } catch { 
+      toast.error('Prediction failed'); 
+    } finally { 
+      setLoading(false); 
+    }
   }, []);
 
   useEffect(() => {
-    if (liveMode) timerRef.current = setInterval(capture, interval);
-    else clearInterval(timerRef.current);
+    if (liveMode) {
+      timerRef.current = setInterval(capture, interval);
+    } else {
+      clearInterval(timerRef.current);
+    }
     return () => clearInterval(timerRef.current);
   }, [liveMode, interval, capture]);
 
   return (
     <div className="page lcam">
       <div className="page-hdr">
-        <h1 className="page-title">📷 Live Camera</h1>
+        <h1 className="page-title">
+          <Camera size={32} className="page-title-icon" />
+          <span>Live Camera</span>
+        </h1>
         <p className="page-sub">Real-time traffic sign detection from your webcam</p>
       </div>
+
       <div className="lcam__layout">
         {/* Camera column */}
         <div className="lcam__left">
@@ -52,45 +71,95 @@ export default function LiveCam() {
               className="cam-video"
               videoConstraints={{ width: 640, height: 480, facingMode: 'environment' }}
             />
-            {loading && <div className="cam-overlay"><div className="cam-spin"/></div>}
-            {liveMode && <span className="cam-live-badge">🔴 LIVE</span>}
+            {loading && (
+              <div className="cam-overlay">
+                <div className="cam-scanner-line" />
+                <div className="cam-spin" />
+              </div>
+            )}
+            {liveMode && (
+              <span className="cam-live-badge">
+                <span className="cam-live-dot" />
+                <span>LIVE FEED</span>
+              </span>
+            )}
           </div>
 
           <div className="lcam__controls">
             <button className="btn btn-primary" onClick={capture} disabled={!ready || loading}>
-              {loading ? <><span className="spinner"/>Detecting…</> : '📸 Capture'}
+              {loading ? (
+                <>
+                  <span className="spinner" />
+                  <span>Detecting…</span>
+                </>
+              ) : (
+                <>
+                  <Camera size={16} />
+                  <span>Capture Frame</span>
+                </>
+              )}
             </button>
             <button
               className={`btn ${liveMode ? 'btn-danger' : 'btn-secondary'}`}
-              onClick={() => setLive(v => !v)} disabled={!ready}
+              onClick={() => setLive(v => !v)} 
+              disabled={!ready}
             >
-              {liveMode ? '⏹ Stop Live' : '▶️ Start Live'}
+              {liveMode ? (
+                <>
+                  <VideoOff size={16} />
+                  <span>Stop Live</span>
+                </>
+              ) : (
+                <>
+                  <Video size={16} />
+                  <span>Start Live</span>
+                </>
+              )}
             </button>
           </div>
 
           <div className="lcam__slider">
-            <label>Interval: <strong>{interval / 1000}s</strong></label>
-            <input type="range" min={500} max={5000} step={500}
-              value={interval} onChange={e => setInt(+e.target.value)} />
+            <div className="lcam__slider-hdr">
+              <span className="lcam__slider-lbl">
+                <Clock size={14} />
+                <span>Auto-Refresh Interval</span>
+              </span>
+              <strong className="lcam__slider-val">{interval / 1000}s</strong>
+            </div>
+            <input 
+              type="range" 
+              min={500} 
+              max={5000} 
+              step={500}
+              value={interval} 
+              onChange={e => setInt(+e.target.value)} 
+              className="lcam__range"
+            />
           </div>
 
           {thumb && (
-            <div>
-              <div className="section-lbl">Last Frame</div>
-              <img src={thumb} alt="frame" className="cam-thumb" />
+            <div className="lcam__thumb-section">
+              <div className="section-lbl">
+                <ImageIcon size={13} style={{ verticalAlign: 'middle', marginRight: '4px' }} />
+                <span>Last Captured Snapshot</span>
+              </div>
+              <div className="cam-thumb-wrapper">
+                <img src={thumb} alt="Captured frame" className="cam-thumb" />
+              </div>
             </div>
           )}
         </div>
 
         {/* Result column */}
         <div className="lcam__right">
-          {result
-            ? <ResultCard result={result} />
-            : <div className="empty-state">
-                <div className="empty-icon">📷</div>
-                <p>Click <strong>Capture</strong> or enable <strong>Live Mode</strong></p>
-              </div>
-          }
+          {result ? (
+            <ResultCard result={result} />
+          ) : (
+            <div className="empty-state">
+              <Camera size={42} className="empty-state__icon" />
+              <p>Click <strong>Capture Frame</strong> or enable <strong>Live Feed</strong> to begin sign classification.</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
