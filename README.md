@@ -18,7 +18,7 @@ Production-grade deep learning pipeline and microservices deployment for GTSRB 4
 
 ## Architecture
 
-<img src="docs/architecture.jpg" width="700" alt="Traffic Sign Recognition Architecture" />
+<img src="docs/architecture.jpg" width="600" alt="Traffic Sign Recognition Architecture" />
 
 ### End-to-End Request Flow
 
@@ -138,10 +138,10 @@ curl -X POST -F "image=@speed_limit_50.png" http://localhost:8080/predict
 ## UI Preview
 
 ### Overview
-<img src="docs/ui_overview.jpg" width="700" alt="TrafficAI Overview" />
+<img src="docs/ui_overview.jpg" width="600" alt="TrafficAI Overview" />
 
 ### System Dashboard
-<img src="docs/ui_dashboard.jpg" width="700" alt="TrafficAI System Dashboard" />
+<img src="docs/ui_dashboard.jpg" width="600" alt="TrafficAI System Dashboard" />
 
 ---
 
