@@ -18,21 +18,14 @@ Production-grade deep learning pipeline and microservices deployment for GTSRB 4
 
 ## Architecture
 
-![Traffic Sign Recognition Architecture](docs/architecture.jpg)
+<img src="docs/architecture.jpg" width="700" alt="Traffic Sign Recognition Architecture" />
 
 ### End-to-End Request Flow
 
 ```mermaid
-flowchart TD
-    U["1. User Browser (localhost:3001)<br/>Upload Traffic Sign Image"]:::blue
-    FE["2. React + Nginx Frontend (:3001)<br/>Proxy /api Request"]:::teal
-    JS["3. Java Spring Boot Service (:8081)<br/>Route to Model Server"]:::orange
-    MS["4. Flask ONNX Model Server (:8080)<br/>ResNet18 + CBAM (GPU / CPU)"]:::purple
-    RES["5. Prediction Result<br/>Sign Class + Confidence %"]:::green
-    MON["Monitoring<br/>Prometheus (:9090) → Grafana (:3000)"]:::gray
-
-    U --> FE --> JS --> MS --> RES --> U
-    MS -.->|"/metrics"| MON
+flowchart LR
+    U["1. User (:3001)"]:::blue --> FE["2. React + Nginx"]:::teal --> JS["3. Java Service (:8081)"]:::orange --> MS["4. ONNX Server (:8080, GPU/CPU)"]:::purple --> RES["5. Sign + Confidence"]:::green
+    MS -.-> MON["Prometheus (:9090) → Grafana (:3000)"]:::gray
 
     classDef blue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
     classDef teal fill:#ccfbf1,stroke:#0d9488,color:#134e4a,stroke-width:2px
