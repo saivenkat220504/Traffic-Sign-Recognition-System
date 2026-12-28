@@ -10,6 +10,10 @@ Production-grade deep learning pipeline for GTSRB 43-class traffic sign recognit
 - **Java Spring Boot** — Web interface & API gateway
 - **Docker Compose** — One-command deployment
 
+## Architecture
+
+![Traffic Sign Recognition Architecture](docs/architecture.jpg)
+
 ---
 
 ## Quick Start
