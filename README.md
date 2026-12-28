@@ -1,18 +1,29 @@
 # 🚦 Traffic Sign Recognition System
 
-Production-grade deep learning pipeline for GTSRB 43-class traffic sign recognition.
+Production-grade deep learning pipeline and microservices deployment for GTSRB 43-class traffic sign recognition.
+
+**Tech Stack:** `PyTorch` • `ONNX Runtime` • `Flask` • `Java Spring Boot` • `React` • `Docker Compose` • `Prometheus` • `Pytest`
+
+---
 
 ## Features
-- **Custom ResNet + CBAM Attention** — Channel & Spatial dual-attention
-- **Grad-CAM Visualization** — Explainable AI heatmaps
-- **Real-time Webcam Inference** — Temporal smoothing, <100ms CPU latency
-- **Flask ONNX Model Server** — REST API with Prometheus monitoring
-- **Java Spring Boot** — Web interface & API gateway
-- **Docker Compose** — One-command deployment
+- **Custom ResNet + CBAM Attention** — Channel & Spatial dual-attention for fine-grained sign classification
+- **Grad-CAM Visualization** — Explainable AI heatmaps highlighting model focus regions
+- **Real-time Webcam Inference** — Temporal smoothing with `<100ms` CPU latency
+- **Flask ONNX Model Server** — REST API with Prometheus `/metrics` instrumentation
+- **API Gateway & Java Spring Boot Service** — Decoupled web backend and React frontend
+- **Docker Compose** — One-command multi-container deployment
+
+---
 
 ## Architecture
 
 ![Traffic Sign Recognition Architecture](docs/architecture.jpg)
+
+### Key Design Decisions
+- **ResNet + CBAM**: Attention modules improve feature localization on small, low-resolution, or partially occluded traffic signs.
+- **ONNX Runtime**: Exporting the trained PyTorch model to ONNX decouples inference from the training framework and reduces CPU latency.
+- **Microservices Separation**: Splitting the React UI, API Gateway, Java service, and Python Model Server allows independent scaling of ML inference and application logic.
 
 ---
 
@@ -61,7 +72,7 @@ python scripts/run_webcam.py --checkpoint checkpoints/best_model.pth
 docker-compose up --build
 ```
 
-### 9. Test
+### 9. Run Tests
 ```bash
 pytest tests/ -v
 ```
@@ -72,21 +83,35 @@ pytest tests/ -v
 
 | Method | URL | Description |
 |--------|-----|-------------|
-| GET  | `/health`  | Service health |
-| GET  | `/version` | Model version info |
-| POST | `/predict` | Upload image → prediction JSON |
-| GET  | `/metrics` | Prometheus metrics |
+| `GET`  | `/health`  | Service health check |
+| `GET`  | `/version` | Model version & metadata |
+| `POST` | `/predict` | Upload image → prediction JSON |
+| `GET`  | `/metrics` | Prometheus metrics |
+
+### Sample Request & Response
+```bash
+curl -X POST -F "file=@speed_limit_50.png" http://localhost:5000/predict
+```
+
+```json
+{
+  "class_id": 2,
+  "label": "Speed limit (50km/h)",
+  "confidence": 0.9942,
+  "inference_time_ms": 24.6
+}
+```
 
 ---
 
-## Performance Targets
+## Performance
 
-| Metric | Target |
-|--------|--------|
-| Top-1 Accuracy | ≥97% |
-| Macro F1 | ≥0.96 |
-| CPU Inference | <100ms |
-| GPU Inference | <30ms |
+| Metric | Target | Achieved |
+|--------|--------|----------|
+| Top-1 Accuracy | ≥97% | _Add your test accuracy_ |
+| Macro F1 | ≥0.96 | _Add your macro F1_ |
+| CPU Inference | <100ms | _Add your CPU latency_ |
+| GPU Inference | <30ms | _Add your GPU latency_ |
 
 ---
 
@@ -99,9 +124,10 @@ traffic_sign_recognition/
 ├── training/         Trainer loop, AMP, wandb
 ├── evaluation/       Metrics, confusion matrix, Grad-CAM
 ├── inference/        Webcam & batch inference
-├── deployment/       Flask API + Java Spring Boot
+├── deployment/       Frontend (React), API Gateway, Java Service & Flask Model Server
 ├── scripts/          CLI entry-points
 ├── tests/            Pytest unit & integration tests
 ├── configs/          YAML configuration
+├── docs/             Architecture diagram & documentation
 └── monitoring/       Prometheus config
 ```
