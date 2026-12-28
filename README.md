@@ -84,8 +84,13 @@ python scripts/run_webcam.py --checkpoint checkpoints/best_model.pth
 
 ### 8. Deploy with Docker
 ```bash
-docker-compose up --build
+docker-compose up --build -d
 ```
+- **Frontend**: `http://localhost:3001`
+- **Model Server**: `http://localhost:8080`
+- **Java Service**: `http://localhost:8081`
+- **Prometheus**: `http://localhost:9090`
+- **Grafana**: `http://localhost:3000`
 
 ### 9. Run Tests
 ```bash
@@ -105,7 +110,7 @@ pytest tests/ -v
 
 ### Sample Request & Response
 ```bash
-curl -X POST -F "file=@speed_limit_50.png" http://localhost:5000/predict
+curl -X POST -F "image=@speed_limit_50.png" http://localhost:8080/predict
 ```
 
 ```json
@@ -127,6 +132,16 @@ curl -X POST -F "file=@speed_limit_50.png" http://localhost:5000/predict
 | Macro F1 | ≥0.96 | **0.9762** |
 | CPU Inference | <100ms | **16.4ms** |
 | GPU Inference | <30ms | **267.84ms** *(GTX 1650, end-to-end)* |
+
+---
+
+## UI Preview
+
+### Overview
+<img src="docs/ui_overview.jpg" width="700" alt="TrafficAI Overview" />
+
+### System Dashboard
+<img src="docs/ui_dashboard.jpg" width="700" alt="TrafficAI System Dashboard" />
 
 ---
 
