@@ -23,17 +23,23 @@ Production-grade deep learning pipeline and microservices deployment for GTSRB 4
 ### End-to-End Request Flow
 
 ```mermaid
-flowchart LR
-    U["User Browser (localhost:3001)"] -->|"1. Upload Image"| FE["React + Nginx Frontend (:3001)"]
-    FE -->|"2. Proxy /api"| JS["Java Spring Boot Service (:8081)"]
-    JS -->|"3. POST /predict"| MS["Flask ONNX Model Server (:8080, GPU/CPU)"]
-    MS -->|"4. ONNX Inference"| MDL["model.onnx (ResNet18 + CBAM)"]
-    MDL -->|"5. Class + Confidence"| MS
-    MS -->|"6. JSON Response"| JS
-    JS -->|"7. Prediction Result"| FE
-    FE -->|"8. Display Sign & Confidence"| U
-    MS -.->|"Metrics (/metrics)"| PROM["Prometheus (:9090)"]
-    PROM -.->|"Dashboards"| GRAF["Grafana (:3000)"]
+flowchart TD
+    U["1. User Browser (localhost:3001)<br/>Upload Traffic Sign Image"]:::blue
+    FE["2. React + Nginx Frontend (:3001)<br/>Proxy /api Request"]:::teal
+    JS["3. Java Spring Boot Service (:8081)<br/>Route to Model Server"]:::orange
+    MS["4. Flask ONNX Model Server (:8080)<br/>ResNet18 + CBAM (GPU / CPU)"]:::purple
+    RES["5. Prediction Result<br/>Sign Class + Confidence %"]:::green
+    MON["Monitoring<br/>Prometheus (:9090) → Grafana (:3000)"]:::gray
+
+    U --> FE --> JS --> MS --> RES --> U
+    MS -.->|"/metrics"| MON
+
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef teal fill:#ccfbf1,stroke:#0d9488,color:#134e4a,stroke-width:2px
+    classDef orange fill:#ffedd5,stroke:#ea580c,color:#7c2d12,stroke-width:2px
+    classDef purple fill:#f3e8ff,stroke:#9333ea,color:#581c87,stroke-width:2px
+    classDef green fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef gray fill:#f1f5f9,stroke:#64748b,color:#1e293b,stroke-width:1.5px
 ```
 
 ### Key Design Decisions
