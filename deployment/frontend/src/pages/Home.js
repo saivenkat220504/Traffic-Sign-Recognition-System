@@ -18,7 +18,7 @@ import './Home.css';
 const STATS = [
   { value: '98.3%', label: 'Test accuracy' },
   { value: '43', label: 'Sign classes' },
-  { value: '<20ms', label: 'CPU latency' },
+  { value: '<20ms', label: 'CPU / GPU latency' },
   { value: '50K+', label: 'Training images' },
 ];
 

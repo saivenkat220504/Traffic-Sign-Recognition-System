@@ -8,6 +8,13 @@ services:
     environment:
       - MODEL_PATH=/app/models/model.onnx
       - WORKERS=4
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
     restart: unless-stopped
 
   java-service:

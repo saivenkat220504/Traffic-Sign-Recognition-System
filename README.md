@@ -20,6 +20,22 @@ Production-grade deep learning pipeline and microservices deployment for GTSRB 4
 
 ![Traffic Sign Recognition Architecture](docs/architecture.jpg)
 
+### End-to-End Request Flow
+
+```mermaid
+flowchart LR
+    U["User Browser (localhost:3001)"] -->|"1. Upload Image"| FE["React + Nginx Frontend (:3001)"]
+    FE -->|"2. Proxy /api"| JS["Java Spring Boot Service (:8081)"]
+    JS -->|"3. POST /predict"| MS["Flask ONNX Model Server (:8080, GPU/CPU)"]
+    MS -->|"4. ONNX Inference"| MDL["model.onnx (ResNet18 + CBAM)"]
+    MDL -->|"5. Class + Confidence"| MS
+    MS -->|"6. JSON Response"| JS
+    JS -->|"7. Prediction Result"| FE
+    FE -->|"8. Display Sign & Confidence"| U
+    MS -.->|"Metrics (/metrics)"| PROM["Prometheus (:9090)"]
+    PROM -.->|"Dashboards"| GRAF["Grafana (:3000)"]
+```
+
 ### Key Design Decisions
 - **ResNet + CBAM**: Attention modules improve feature localization on small, low-resolution, or partially occluded traffic signs.
 - **ONNX Runtime**: Exporting the trained PyTorch model to ONNX decouples inference from the training framework and reduces CPU latency.

@@ -202,7 +202,7 @@ export default function Dashboard() {
         {[
           ['Architecture','ResNet18 + CBAM Attention Layer'],['Parameters','3.2M Active Weights'],
           ['Input Dimension','48 × 48 × 3 Tensor'],['Classes Supported','43 (GTSRB Standard)'],
-          ['Inference Pipeline','PyTorch → ONNX Runtime (CPU)'],['Core Stack','Flask Webserver + Spring Boot Gateway'],
+          ['Inference Pipeline','PyTorch → ONNX Runtime (GPU / CPU)'],['Core Stack','Flask Webserver + Spring Boot Gateway'],
           ['Validation Accuracy','98.30%'],['Validation Macro F1 Score','0.9762'],
         ].map(([l,v]) => (
           <div key={l} className="minfo__row">
